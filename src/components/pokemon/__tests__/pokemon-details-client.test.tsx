@@ -1,4 +1,3 @@
-import { type MockedResponse } from "@apollo/client/testing";
 import { MockedProvider } from "@apollo/client/testing/react";
 import { render, screen } from "@testing-library/react";
 import { PokemonDetailsClient } from "@/src/components/pokemon/pokemon-details-client";
@@ -14,7 +13,7 @@ type QueryData = {
   pokemon: Pokemon | null;
 };
 
-function createPokemonMock(name: string, pokemon: Pokemon): MockedResponse {
+function createPokemonMock(name: string, pokemon: Pokemon) {
   return {
     request: {
       query: GET_POKEMON_BY_NAME,
@@ -30,7 +29,7 @@ function createPokemonMock(name: string, pokemon: Pokemon): MockedResponse {
 
 function renderPokemon(name: string, pokemon: Pokemon) {
   render(
-    <MockedProvider mocks={[createPokemonMock(name, pokemon)]} addTypename={false}>
+    <MockedProvider mocks={[createPokemonMock(name, pokemon)]}>
       <PokemonDetailsClient name={name} onSelectPokemon={() => {}} />
     </MockedProvider>,
   );
