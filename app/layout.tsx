@@ -16,6 +16,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Search Pokemon",
   description: "Pokemon search with Next.js and GraphQL",
+  icons: {
+    icon: "/pokeball.png",
+    shortcut: "/pokeball.png",
+    apple: "/pokeball.png",
+  },
   other: {
     "view-transition": "same-origin",
   },
